@@ -1,14 +1,11 @@
 import express from 'express';
+import usersRouter from './routes/users';
 
 const app = express();
-const PORT = 3000;
+const PORT = 5000;
 
-app.get('/', (req, res) => {
-  return res.json({
-    message: 'Running express with typescript',
-  });
-});
+app.use('/api/users', usersRouter);
 
 app.listen(PORT, () => {
-  console.log(`Server running at location: http://localhost:${PORT}`);
+  console.log(`Server running at: http://localhost:${PORT}`);
 });
