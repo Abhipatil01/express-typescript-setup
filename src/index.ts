@@ -1,11 +1,6 @@
-import express from 'express';
-import usersRouter from './routes/users';
+import app from './app';
+import config from './config/config';
 
-const app = express();
-const PORT = 5000;
-
-app.use('/api/users', usersRouter);
-
-app.listen(PORT, () => {
-  console.log(`Server running at: http://localhost:${PORT}`);
+app.listen(config.port, () => {
+  console.log(`Server running on port ${config.port}`);
 });
